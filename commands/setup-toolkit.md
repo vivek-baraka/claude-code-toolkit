@@ -85,19 +85,19 @@ Create `.claude/settings.json` with the hook configured:
 ```json
 {
   "extraKnownMarketplaces": {
-    "local": {
+    "aai-plugins": {
       "source": {
         "source": "directory",
-        "path": "/home/stefan/agents/plugins"
+        "path": "/Users/vivek-baraka/Development/claude-code-toolkit/plugins"
       }
     }
   },
   "enabledPlugins": {
-    "system@local": true,
-    "workflow@local": true,
-    "memory@local": true,
-    "development@local": true,
-    "transition@local": true
+    "system@aai-plugins": true,
+    "workflow@aai-plugins": true,
+    "memory@aai-plugins": true,
+    "development@aai-plugins": true,
+    "transition@aai-plugins": true
   },
   "hooks": {
     "UserPromptSubmit": [
@@ -138,8 +138,18 @@ Create `.mcp.json` at project root with requested MCP servers:
       "args": ["-y", "chrome-devtools-mcp@latest"]
     },
     "serena": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-serena"]
+    "command": "/opt/homebrew/bin/uvx",
+    "args": [
+        "--from",
+        "git+https://github.com/oraios/serena",
+        "serena",
+        "start-mcp-server",
+        "--project-from-cwd",
+        "--enable-web-dashboard",
+        "true",
+        "--open-web-dashboard",
+        "false"
+    ]
     },
     "context7": {
       "command": "npx",
@@ -191,10 +201,10 @@ Print summary:
 ## Available Plugins
 
 **Core** (recommended for all projects):
-- `system@local` - Audit, cleanup, setup, status
-- `workflow@local` - Explore, plan, next, ship
-- `memory@local` - Handoff, memory management
-- `development@local` - Analyze, review, test, fix, run, git
+- `system@aai-plugins` - Audit, cleanup, setup, status
+- `workflow@aai-plugins` - Explore, plan, next, ship
+- `memory@aai-plugins` - Handoff, memory management
+- `development@aai-plugins` - Analyze, review, test, fix, run, git
 
 **Domain-specific**:
 - `web-development@local` - Django + Tailwind CSS workflows
@@ -265,7 +275,7 @@ Result: core plugins + web-development + quant + all MCP servers
 # Important Notes
 
 1. **Always create .mcp.json at project root** (not in .claude/)
-2. **Plugin marketplace path** must be `/home/stefan/agents/plugins`
+2. **Plugin marketplace path** must be `/Users/vivek-baraka/Development/claude-code-toolkit/plugins`
 3. **Ask before overwriting** existing configuration
 4. **Be interactive** - let user customize before creating files
 5. **Show summary** of what was created

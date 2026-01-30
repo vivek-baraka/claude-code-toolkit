@@ -40,6 +40,13 @@
       "description": "Specialized agent invocation and management",
       "version": "1.0.0",
       "keywords": ["agents", "specialists", "delegation"]
+    },
+    {
+      "name": "transition",
+      "source": "./transition",
+      "description": "Session transition and handoff management for Claude Code",
+      "version": "1.0.0",
+      "keywords": ["transition", "handoff", "session", "context", "continuation"]
     }
   ]
 }
